@@ -9,6 +9,10 @@ Currently, this primarily realized by hosting Ansible development on OpenShift. 
 * Ability to test automation against kubernetes pods provisioned by Molecule
 * Ability to create CI pipelines with Tekton
 
+Some other places to learn more about the idea:
+* [Blog | Boost Ansible developer experience with OpenShift Dev Spaces](https://developers.redhat.com/articles/2023/10/02/boost-ansible-developer-experience-openshift-dev-spaces)
+* [Video | Ask an OpenShift Admin | Ep 111 | Ansible for the OpenShift Admin](https://www.youtube.com/watch?v=oThxN8PTEdc)
+
 ## How can I try this out myself?
 
 You can try this on OpenShift by using the [OpenShift Developer Sandbox](https://developers.redhat.com/developer-sandbox) and using the Ansible Sample
