@@ -56,6 +56,7 @@ Set up the directory where the EE will be built. Create the definition file and 
 $ touch execution-environment.yml
 $ mkdir files
 $ cp /run/secrets/etc-pki-entitlement/entitlement{-key.pem,.pem} files/
+$ cp /run/secrets/rhsm/redhat-uep.pem files/
 ```
 
 Create the Ansible Execution Environment definition file. The example below is based on ubi8 minimal. Note how the certificates are copied into the needed locations for the container build. The `kernel-devel` package is only available to Red Hat subscribers in this example.
@@ -79,10 +80,12 @@ additional_build_files:
 additional_build_steps:
   prepend_builder:
     - COPY _build/configs/entitlement-key.pem _build/configs/entitlement.pem /etc/pki/entitlement/
+    - COPY _build/configs/redhat-uep.pem /etc/rhsm/ca/ 
   prepend_final:
     - COPY _build/configs/entitlement-key.pem _build/configs/entitlement.pem /etc/pki/entitlement/
+    - COPY _build/configs/redhat-uep.pem /etc/rhsm/ca/ 
   append_final:
-    - RUN rm -f /etc/pki/entitlement/entitlement.pem /etc/pki/entitlement/entitlement-key.pem 
+    - RUN rm -f /etc/pki/entitlement/entitlement.pem /etc/pki/entitlement/entitlement-key.pem /etc/rhsm/ca/redhat-uep.pem
 
 options:
   package_manager_path: /usr/bin/microdnf 
